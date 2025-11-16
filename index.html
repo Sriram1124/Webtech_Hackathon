@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoyageFlow - Your Journey Begins</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="modal-icon-circle">
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 6L9 17l-5-5"/>
+                    </svg>
+                </div>
+                <h3 class="modal-title">Success!</h3>
+                <p class="modal-message" id="modalMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign In Modal -->
+    <div id="signInModal" class="modal">
+        <div class="modal-content signin-modal-content">
+            <div class="signin-modal-header">
+                <h2 class="signin-modal-title">Sign In to VoyageFlow</h2>
+                <button class="modal-close" onclick="closeSignInModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="signInForm" class="signin-form">
+                <div class="form-field">
+                    <label class="form-label">Email Address</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        <input
+                            type="email"
+                            name="loginEmail"
+                            id="loginEmail"
+                            class="form-input"
+                            placeholder="Enter your email"
+                            required
+                        />
+                    </div>
+                    <span class="error-text" id="loginEmailError"></span>
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label">PIN Code</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <input
+                            type="password"
+                            name="loginPin"
+                            id="loginPin"
+                            class="form-input"
+                            placeholder="Enter your 6-digit PIN"
+                            maxlength="6"
+                            required
+                        />
+                        <button type="button" class="toggle-pin" onclick="toggleLoginPinVisibility()">
+                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <span class="error-text" id="loginPinError"></span>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Sign In
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </button>
+
+                <div class="signin-prompt">
+                    Don't have an account? <a href="#" class="link-primary" onclick="closeSignInModal(); return false;">Create Account</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Page 1: Registration -->
+    <div id="page1" class="page active">
+        <div class="flying-plane">✈</div>
+        <div class="sailing-boat">⛵</div>
+        <!-- Navigation Header -->
+        <header class="main-header">
+            <div class="header-container">
+                <div class="header-logo">
+                    <span class="header-brand-name">VoyageFlow</span>
+                </div>
+                <nav class="header-nav">
+                    <a href="#why" class="nav-link">Why VoyageFlow</a>
+                    <a href="#help" class="nav-link">Help Center</a>
+                </nav>
+            </div>
+        </header>
+        <div class="registration-container">
+            <div class="registration-grid">
+                <!-- Left Side - Marketing Content -->
+                <div class="marketing-panel">
+                    <div class="marketing-card">
+                        <div class="hero-badge">✨ Trusted by 20,000+ Travelers</div>
+                        <div class="plane-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                            </svg>
+                        </div>
+                        <h2 class="marketing-title">Begin Your Journey</h2>
+                        <p class="marketing-tagline">Your global adventure starts here</p>
+                        <p class="marketing-text">Join thousands of travelers discovering the world with VoyageFlow. Your next adventure awaits.</p>
+                        <div class="features-list">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                        <polyline points="22 4 12 14.01 9 11.01"/>
+                                    </svg>
+                                </div>
+                                <span>Curated travel experiences</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                        <polyline points="22 4 12 14.01 9 11.01"/>
+                                    </svg>
+                                </div>
+                                <span>Best price guarantee</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                        <polyline points="22 4 12 14.01 9 11.01"/>
+                                    </svg>
+                                </div>
+                                <span>24/7 customer support</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Proof & Trust Badges -->
+                        <div class="social-proof">
+                            <div class="rating-badge">
+                                <div class="stars">★★★★★</div>
+                                <span class="rating-text">Rated 4.9/5 by travelers</span>
+                            </div>
+                        </div>
+                        
+                        <div class="trust-badges">
+                            <div class="trust-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                                <span>SSL Secured</span>
+                            </div>
+                            <div class="trust-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                                <span>Verified Partner</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Registration Form -->
+                <div class="form-panel">
+                    <div class="form-header">
+                        <h1 class="form-title">Create Your Account</h1>
+                        <p class="form-subtitle">Start planning your dream vacation today</p>
+                    </div>
+                    <form id="registrationForm" class="registration-form">
+                        <!-- Personal Details Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">Personal Details</h3>
+                            
+                            <div class="form-field">
+                                <label class="form-label">Full Name</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="12" cy="7" r="4"/>
+                                    </svg>
+                                    <input
+                                        type="text"
+                                        name="fullName"
+                                        id="fullName"
+                                        class="form-input"
+                                        placeholder="John Doe"
+                                    />
+                                    <span class="success-icon" style="display:none;">✓</span>
+                                </div>
+                                <span class="helper-text">We'll use this name for your booking confirmations</span>
+                                <span class="error-text" id="fullNameError"></span>
+                            </div>
+
+                            <div class="form-field">
+                                <label class="form-label">Email Address</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                        <polyline points="22,6 12,13 2,6"/>
+                                    </svg>
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        id="email"
+                                        class="form-input"
+                                        placeholder="john.doe@example.com"
+                                    />
+                                    <span class="success-icon" style="display:none;">✓</span>
+                                </div>
+                                <span class="helper-text">We'll send booking confirmations here</span>
+                                <span class="error-text" id="emailError"></span>
+                            </div>
+
+                            <div class="form-field">
+                                <label class="form-label">Phone Number</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                    </svg>
+                                    <input
+                                        type="tel"
+                                        name="phone"
+                                        id="phone"
+                                        class="form-input"
+                                        placeholder="9876543210"
+                                        maxlength="10"
+                                    />
+                                    <span class="success-icon" style="display:none;">✓</span>
+                                </div>
+                                <span class="helper-text">For urgent travel updates and support</span>
+                                <span class="error-text" id="phoneError"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Secure Access Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">Secure Access</h3>
+
+                            <div class="form-field">
+                                <label class="form-label">PIN Code</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                    </svg>
+                                    <input
+                                        type="password"
+                                        name="pinCode"
+                                        id="pinCode"
+                                        class="form-input"
+                                        placeholder="Create 6-digit PIN"
+                                        maxlength="6"
+                                    />
+                                    <button type="button" class="toggle-pin" onclick="togglePinVisibility()">
+                                        <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                    <span class="success-icon" style="display:none;">✓</span>
+                                </div>
+                                <span class="helper-text">Choose a secure 6-digit PIN for account access</span>
+                                <span class="error-text" id="pinCodeError"></span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            Get Started
+                            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </button>
+                        
+                        <p class="terms-text">By creating an account, you agree to our <a href="#terms" class="link">Terms of Service</a> and <a href="#privacy" class="link">Privacy Policy</a></p>
+                        
+                        <div class="signin-prompt">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Travel Blog -->
+    <div id="page2" class="page">
+        <!-- Navigation Header -->
+        <header class="main-header">
+            <div class="header-container">
+                <div class="header-logo">
+                    <span class="header-brand-name">VoyageFlow</span>
+                </div>
+                <nav class="header-nav">
+                    <div class="nav-links" id="navLinks">
+                        <!-- Navigation links will be populated by JS -->
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Discover Your Next Adventure</h1>
+                <p class="hero-subtitle">Explore handpicked destinations that will create memories lasting a lifetime</p>
+            </div>
+        </div>
+
+        <!-- Destination Sections -->
+        <div class="destinations-container" id="destinationsContainer">
+            <!-- Destinations will be populated by JS -->
+        </div>
+
+        <!-- Next Page Button -->
+        <div class="cta-section">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Plan Your Trip?</h2>
+                <p class="cta-text">Let us customize your perfect itinerary and calculate your budget</p>
+                <button id="toPage3" class="cta-button">
+                    Start Planning
+                    <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Price Calculator -->
+    <div id="page3" class="page">
+        <div class="calculator-page">
+            <div class="calculator-header">
+                <h1 class="calculator-title">Build Your Perfect Trip</h1>
+                <p class="calculator-subtitle">Select your preferences and watch your itinerary come to life</p>
+            </div>
+
+            <div class="options-container" id="optionsContainer">
+                <!-- Options will be populated by JS -->
+            </div>
+
+            <!-- Total Price & Confirm -->
+            <div class="total-section">
+                <div class="total-content">
+                    <div class="total-info">
+                        <p class="total-label">Your Total Trip Cost</p>
+                        <div class="total-amount">
+                            <span class="dollar-sign">₹</span>
+                            <span id="totalPrice">0</span>
+                        </div>
+                        <p class="total-items" id="totalItems"></p>
+                    </div>
+                    <button id="confirmBtn" class="confirm-button" disabled>
+                        Confirm Booking
+                        <svg class="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Confirmation -->
+    <div id="page4" class="page">
+        <div class="confirmation-page">
+            <div class="confirmation-card">
+                <div class="success-circle">
+                    <svg class="success-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+
+                <h1 class="confirmation-title">Thank You for Choosing VoyageFlow!</h1>
+                <p class="confirmation-text">Your travel itinerary has been created successfully. Get ready for an unforgettable journey!</p>
+
+                <div class="summary-card">
+                    <h2 class="summary-title">Your Trip Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <p class="summary-label">Total Cost</p>
+                            <p class="summary-value" id="summaryTotal">$0</p>
+                        </div>
+                        <div class="summary-item">
+                            <p class="summary-label">Selected Items</p>
+                            <p class="summary-value" id="summaryItems">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="confirmation-footer">
+                    <p class="email-text">
+                        A confirmation email has been sent to <span class="email-highlight" id="userEmail"></span>
+                    </p>
+                    <button id="startOverBtn" class="restart-button">
+                        Plan Another Trip
+                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="social-section">
+                    <p class="social-label">Connect with us</p>
+                    <div class="social-icons">
+                        <div class="social-icon">f</div>
+                        <div class="social-icon">𝕏</div>
+                        <div class="social-icon">in</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
